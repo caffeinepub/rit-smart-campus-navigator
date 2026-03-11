@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* RIT Deep Navy + Saffron palette */
+    --background: 0.97 0.005 245;
+    --foreground: 0.18 0.04 255;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 255;
+
+    /* Deep navy blue primary */
+    --primary: 0.3 0.1 255;
+    --primary-foreground: 0.98 0 0;
+
+    /* Saffron/orange accent */
+    --accent: 0.72 0.18 55;
+    --accent-foreground: 0.98 0 0;
+
+    --secondary: 0.93 0.02 245;
+    --secondary-foreground: 0.25 0.06 255;
+
+    --muted: 0.93 0.01 245;
+    --muted-foreground: 0.55 0.03 245;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.02 245;
+    --input: 0.88 0.02 245;
+    --ring: 0.3 0.1 255;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.3 0.1 255;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  .dark {
+    --background: 0.13 0.025 255;
+    --foreground: 0.94 0.01 245;
+    --card: 0.18 0.03 255;
+    --card-foreground: 0.94 0.01 245;
+    --popover: 0.22 0.04 255;
+    --popover-foreground: 0.94 0.01 245;
+
+    --primary: 0.68 0.15 245;
+    --primary-foreground: 0.12 0.03 255;
+
+    --accent: 0.72 0.18 55;
+    --accent-foreground: 0.12 0.02 255;
+
+    --secondary: 0.22 0.04 255;
+    --secondary-foreground: 0.85 0.02 245;
+
+    --muted: 0.22 0.04 255;
+    --muted-foreground: 0.6 0.03 245;
+
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.28 0.05 255;
+    --input: 0.28 0.05 255;
+    --ring: 0.68 0.15 245;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.18 0.03 255;
+    --sidebar-foreground: 0.94 0.01 245;
+    --sidebar-primary: 0.68 0.15 245;
+    --sidebar-primary-foreground: 0.12 0.03 255;
+    --sidebar-accent: 0.22 0.04 255;
+    --sidebar-accent-foreground: 0.85 0.02 245;
+    --sidebar-border: 0.28 0.05 255;
+    --sidebar-ring: 0.68 0.15 245;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+/* Route animation */
+@keyframes drawRoute {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+.route-line {
+  stroke-dasharray: 12 6;
+  stroke-dashoffset: 1000;
+  animation: drawRoute 1.5s ease-out forwards;
+}
+
+/* Pulse animation for selected marker */
+@keyframes markerPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+.marker-pulse {
+  animation: markerPulse 1.2s ease-in-out infinite;
+}
+
+/* Slide up animation for bottom sheet */
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.fade-in-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.fade-in-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.fade-in-up-delay-3 { animation-delay: 0.35s; opacity: 0; }
+.fade-in-up-delay-4 { animation-delay: 0.5s; opacity: 0; }
+
+/* Pulse ring for selected marker */
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.pulse-ring {
+  animation: pulseRing 1.5s ease-out infinite;
+}
